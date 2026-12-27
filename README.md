@@ -1,3 +1,42 @@
+# Metadata proof
+
+Inspect creator shares and royalty fields locally in this historical Metaplex fork.
+
+![Metadata proof running in Chromium](guide/preview.png)
+
+The sample splits a 5% royalty between two creators at 65% and 35%. Try the invalid split to see why 78% fails. No wallet, network transaction or deployment is involved.
+
+## Run locally
+
+Use Node 22.12+ and npm. From the repository root run
+
+```sh
+cd guide
+npm ci
+npm start
+```
+
+Open [localhost on port 4173](http://127.0.0.1:4173). The static build also works at the [Pages address](https://iskornienko.github.io/metaplex/) once the deployment workflow is enabled and has run.
+
+This guide is isolated from the October 2021 upstream snapshot. It checks a subset of the [historical schema](js/packages/cli/src/commands/verifyTokenMetadata/token-metadata.schema.json) and requires integer shares totalling 100, distinct address strings, name, image and a fee between 0 and 10,000 basis points. Addresses are placeholders. Format checks cannot establish address ownership, account existence or protocol compatibility. Treat the upstream programs as historical code.
+
+Start with [the input fixture](guide/examples/input.json). Open **Use your own JSON** to edit it and download the result. Import `analyze` from `guide/src/core.js` for the same calculation outside the browser.
+
+## Verify and publish
+
+```sh
+npx playwright install chromium
+npm test
+```
+
+The suite builds `dist/`, checks core behavior and runs Chromium against the built application. Use `CAPTURE=1 npm test` to refresh the preview. Pull requests run verification. For deployment, choose GitHub Actions as the Pages source and run the experience workflow on the default branch.
+
+[Earlier implementation · upstream fork snapshot](https://github.com/iskornienko/metaplex/tree/28dea3120c27e67649837d0ae0c118236bf026ac) · Original code is covered by [Apache 2.0](LICENSE). Upstream notices and [disclaimer](DISCLAIMER.md) remain in effect.
+
+---
+
+## Original fork README
+
 <p align="center">
   <a href="https://metaplex.com">
     <img alt="Metaplex" src="https://metaplex.com/static/logos/metaplex.svg" width="250" />
