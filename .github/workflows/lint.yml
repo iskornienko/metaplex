@@ -20,7 +20,8 @@ jobs:
           key: ${{ runner.os }}-modules-${{ hashFiles('**/yarn.lock') }}
 
       - name: Install modules
-        run: yarn install
+        # ESLint only needs sources. Avoid compiling the legacy canvas runtime.
+        run: yarn install --ignore-scripts --non-interactive
         working-directory: js
 
       - name: Run ESLint
